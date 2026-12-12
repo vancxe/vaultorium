@@ -1,0 +1,10 @@
+/target
+/config/*.token
+/config/*.env
+*.env
+*.token
+*.log
+.DS_Store
+.idea/
+.vscode/
+evaluation/reports/

@@ -1,0 +1,66 @@
+# Generic Vaultorium configuration reference.
+#
+# The supported way to create a real config is:
+#   vaultorium --config /path/to/config.toml init --vault /absolute/path/to/vault
+#
+# This file is a documented example, not a production default. Paths are
+# examples; replace them with your own dedicated service directories.
+
+[server]
+bind = "127.0.0.1:8787"
+# public_url = "https://memory.example.com"
+allowed_hosts = [
+  "localhost",
+  "localhost:8787",
+  "127.0.0.1",
+  "127.0.0.1:8787",
+  "::1",
+]
+# Prefer a mode-0600 token file. Environment injection is also supported via
+# token_env (default VAULTORIUM_TOKEN).
+token_file = "/etc/vaultorium/token"
+core_bin = "/usr/local/bin/vaultorium-core"
+default_vault = "notes"
+# Set true only when a trusted tunnel or reverse proxy overwrites
+# X-Forwarded-For and connects from loopback.
+trust_proxy_headers = false
+request_timeout_secs = 60
+semantic_timeout_secs = 180
+reindex_timeout_secs = 900
+max_output_bytes = 1048576
+
+[semantic]
+# Semantic search is optional. The core must stay useful with this disabled.
+enabled = false
+model_dir = "/var/lib/vaultorium/models/potion-base-8M"
+index_dir = "/var/lib/vaultorium/index"
+top_k = 10
+max_chars = 1200
+auto_reindex_max_notes = 500
+cache_idle_seconds = 120
+
+[memory]
+# Evidence-grounded memory index. Markdown stays authoritative; the index is
+# rebuildable. Retained agent memories are written under this vault-relative
+# directory. Set enabled = false to keep the memory tools registered but
+# fail every call with an unsupported error.
+enabled = true
+store_dir = ".vaultorium/memories"
+max_note_bytes = 8388608
+
+[[vaults]]
+alias = "notes"
+path = "/srv/vaultorium/vaults/notes"
+obsidian_name = "Notes"
+# A read-only vault answers memory reads from an existing index and rejects
+# every mutation. Build the index once with read_only = false, then switch it.
+read_only = false
+extensions = [".md", ".markdown"]
+exclude = [".obsidian", ".trash", ".git"]
+
+# Add more vaults only after granting the service user access to each root.
+# [[vaults]]
+# alias = "work"
+# path = "/srv/vaultorium/vaults/work"
+# obsidian_name = "Work"
+# read_only = true

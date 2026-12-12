@@ -1,0 +1,46 @@
+[package]
+name = "vaultorium-memory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Deterministic evidence-grounded memory engine for Vaultorium"
+
+[lib]
+name = "vaultorium_memory"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vaultorium-memory-eval"
+path = "src/bin/memory_eval.rs"
+required-features = ["eval"]
+
+[dependencies]
+blake3.workspace = true
+chrono.workspace = true
+clap = { workspace = true, optional = true }
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+unicode-normalization.workspace = true
+vaultorium-types.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+criterion = "0.5"
+tempfile.workspace = true
+
+[[bench]]
+name = "engine"
+harness = false
+
+[features]
+default = []
+# Development-only evaluation suite (quality and resource gates). Off by
+# default so the published library carries no benchmark surface.
+eval = ["dep:clap"]

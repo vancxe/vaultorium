@@ -1,0 +1,16 @@
+[package]
+name = "vaultorium-types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Shared config and MCP tool contract for Vaultorium"
+
+[dependencies]
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
