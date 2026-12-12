@@ -306,7 +306,7 @@ async fn run_http(
             StreamableHttpServerConfig::default()
                 .with_allowed_hosts(allowed_hosts)
                 .with_allowed_origins(origins)
-                .with_max_request_body_bytes(2 * 1024 * 1024),
+                .with_max_request_body_bytes(12 * 1024 * 1024),
         );
 
     let mcp = Router::new()
@@ -342,7 +342,7 @@ async fn run_http(
         .route("/oauth/token", post(oauth::token))
         .route("/oauth/register", post(oauth::register))
         .merge(mcp)
-        .layer(DefaultBodyLimit::max(1_048_576))
+        .layer(DefaultBodyLimit::max(12 * 1024 * 1024))
         .layer(middleware::from_fn_with_state(state.clone(), host_guard))
         // Outermost, so the headers apply to rejections host_guard produces.
         .layer(middleware::from_fn_with_state(

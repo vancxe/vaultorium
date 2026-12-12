@@ -24,7 +24,7 @@ use vaultorium_types::{
 };
 
 const MAX_ATTACHMENT_BYTES: usize = 8 * 1024 * 1024;
-const MAX_WRITE_ATTACHMENT_BYTES: usize = 1024 * 1024;
+const MAX_WRITE_ATTACHMENT_BYTES: usize = 8 * 1024 * 1024;
 
 pub fn dispatch(settings: &Settings, request: CoreRequest) -> Result<Value> {
     if request.version != CORE_PROTOCOL_VERSION {

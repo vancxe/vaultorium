@@ -803,7 +803,7 @@ pub struct WriteAttachmentArgs {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vault: Option<String>,
     pub path: String,
-    #[schemars(description = "Base64-encoded attachment bytes, at most 1 MiB decoded.")]
+    #[schemars(description = "Base64-encoded attachment bytes, at most 8 MiB decoded.")]
     pub content_base64: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub overwrite: Option<bool>,

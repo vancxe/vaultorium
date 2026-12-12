@@ -455,7 +455,7 @@ impl VaultoriumServer {
 
     #[tool(
         name = "write_attachment",
-        description = "Write a base64-encoded attachment into a vault path. Maximum decoded size is 1 MiB."
+        description = "Write a base64-encoded attachment into a vault path. Maximum decoded size is 8 MiB; images, audio and video are stored byte-for-byte."
     )]
     async fn write_attachment(
         &self,
