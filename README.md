@@ -38,6 +38,10 @@ Most AI chat tools forget the context you gave them yesterday. Vaultorium lets a
 
 It also keeps the trusted surface small. The router handles MCP, authentication, and process control; vault work and memory queries run in a separate short-lived worker. Semantic search is optional and runs in its own cache process. The router used 4.98 MiB at startup and 4.97 MiB after five idle minutes on the reference host, so it can stay on a small server. The memory worker indexes 10,000 claims in 10.7 seconds and holds 17.7 MiB after ingestion (16.6 MiB steady). See [Memory performance](docs/benchmarks.md) for the measurements.
 
+<p align="center">
+  <img src="assets/benchmark-reference.png" alt="Reference measurements: 4.97 MiB idle RSS with zero workers, 10,000 claims indexed in 10.7 s, 100,000 claims at a 315 MiB index peak and a 360 MiB database" width="100%">
+</p>
+
 The memory engine turns explicit Markdown claims into a rebuildable SQLite index. It keeps valid time and knowledge time separate, tracks citations by content hash, detects scoped contradictions, supersedes assertions instead of deleting them, and assembles context under a token budget. It needs no LLM, embeddings, PostgreSQL, Docker, or network. See [Memory engine](docs/specifications/memory-engine.md).
 
 ## What you can do
@@ -267,6 +271,14 @@ Vaultorium exposes an authenticated read and write surface. Keep the bind on `12
 - Semantic search is optional and the core tools work without it.
 - The memory engine indexes explicit claims in frontmatter or fenced `vaultorium` blocks. It does not guess claims from arbitrary prose, and v1 retrieval is lexical, not embedding-based.
 - The memory index lives inside the vault at `.vaultorium/memory.sqlite3` and can be rebuilt from Markdown at any time. A corrupt index is discarded and rebuilt automatically; the Markdown vault is always the source of truth. A read-only vault needs an index that was built once by a writable process.
+
+## Performance
+
+<p align="center">
+  <img src="assets/benchmark-scale.png" alt="Index time, peak memory while indexing, and database size from 500 to 100,000 claims: 0.47 s to 143.1 s, 9.0 to 315 MiB peak, and 1.4 to 360 MiB on disk" width="100%">
+</p>
+
+Indexing is one pass, and no engine process stays resident between calls. The 100,000-claim fixture is the honest limit of the current design: about 315 MiB at peak and a 360 MiB database, paid only while indexing. Host, method, and every table are in [Memory performance](docs/benchmarks.md).
 
 ## Documentation
 
